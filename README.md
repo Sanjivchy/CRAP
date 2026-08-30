@@ -3,7 +3,7 @@
 An interactive conference talk on **Contrast, Repetition, Alignment and Proximity**,
 built for a live audience of frontend developers.
 
-Sixteen slides, five of them playable: each principle gets a bad UI, a good UI, and an
+Twenty slides, nine of them playable: each principle gets a bad UI, a good UI, and an
 animated transition between them that the presenter drives live.
 
 ```bash
@@ -31,20 +31,23 @@ Demo state resets whenever you leave and re-enter a slide — rehearse freely.
 
 ## The live demos
 
-Each principle demo carries **two worked examples**, switched from the tabs in the mock's
-window chrome. The screen example shows the principle inside one layout; the card example
-shows it across a set of components. Both flip with the same bad/good toggle.
+Every principle gets **two** demos: one inside a single screen, and one across a set of
+cards — because the same rule breaks differently in a layout and in a component set.
 
-| Slide | Screen example | Card example | Extra controls |
-| --- | --- | --- | --- |
-| 5 | Contrast — a *Create Project* form with no hierarchy | Pricing cards with no recommended plan | **Squint test** blurs the mock; only real hierarchy survives |
-| 7 | Repetition — a settings page built by three different people | Four project cards, each re-inventing radius, padding and button | Design-token panel flips from chaos to one system |
-| 9 | Alignment — a profile form a few pixels off everywhere | Plan cards whose CTAs land wherever the copy stops | **Show alignment grid** — vertical rules on the form, plus a horizontal *action line* on the cards |
-| 11 | Proximity — a checkout where every gap is the same size | Team cards whose grid gap is smaller than their own padding | **Show groups** outlines each intended group |
-| 12 | Spot the problems — one broken screen, four lenses | — | Each lens outlines only the defects it owns |
-| 13 | Fix the interface — the same screen, repaired one principle at a time | — | Step through C → R → A → P, or jump to any step |
+| Slide | Demo | Extra controls |
+| --- | --- | --- |
+| 5 | Contrast — a *Create Project* form with no hierarchy | **Squint test** blurs the mock; only real hierarchy survives |
+| 6 | Contrast — pricing cards with no recommended plan | Squint test again, now on a set of choices |
+| 8 | Repetition — a settings page built by three different people | Design-token panel flips from chaos to one system |
+| 9 | Repetition — four project cards, each re-inventing radius, padding and button | Token panel counts the accidental values |
+| 11 | Alignment — a profile form a few pixels off everywhere | **Show alignment grid** drops vertical rules over the form |
+| 12 | Alignment — plan cards whose CTAs land wherever the copy stops | The grid adds a horizontal *action line* the buttons should share |
+| 14 | Proximity — a checkout where every gap is the same size | **Show groups** outlines each intended group |
+| 15 | Proximity — team cards whose grid gap is smaller than their own padding | **Show groups** outlines each card |
+| 16 | Spot the problems — one broken screen, four lenses | Each lens outlines only the defects it owns |
+| 17 | Fix the interface — the same screen, repaired one principle at a time | Step through C → R → A → P, or jump to any step |
 
-Slides 12 and 13 share one component (`ProjectMock`): slide 12 passes a *lens*, slide 13
+Slides 16 and 17 share one component (`ProjectMock`): slide 16 passes a *lens*, slide 17
 passes an accumulating set of *fixes*. Each principle owns a distinct set of defects, so
 the four fixes compose without fighting each other.
 
@@ -54,9 +57,10 @@ the four fixes compose without fighting each other.
 src/
   components/
     presentation/   Deck, SlideContainer, SlideNavigation, ProgressBar, SlideOverview, SlideFrame
-    demo/           DemoSlideLayout, DemoSurface, ProjectMock + the four principle demos
-      mocks/        The eight fake product screens the demos switch between
-    slides/         One file per slide; PrincipleSlide is the shared template for slides 4/6/8/10
+    demo/           DemoSlideLayout, DemoSurface, ProjectMock + eight demo slides
+      TokenPanel      Shared by both repetition demos
+      mocks/          The eight fake product screens, one per demo slide
+    slides/         One file per slide; PrincipleSlide is the shared template for slides 4/7/10/13
     ui/             Eyebrow, Quote, BeforeAfterToggle, DemoButton, AnnotationList
   data/
     slides.ts       Running order — the single source of truth for the deck
